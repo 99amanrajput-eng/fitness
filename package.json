@@ -1,0 +1,19 @@
+{
+  "name": "your-fitness",
+  "version": "1.0.0",
+  "description": "Clean, user-friendly fitness tracking web app with daily/weekly progress, charts, and local/Firebase persistence",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "fitness",
+    "tracker",
+    "workouts",
+    "steps",
+    "calories",
+    "health"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Fitness &bull; Daily Fitness Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Accents -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Your Fitness</span>
+          <span class="brand-sub">Daily Fitness Tracker</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="openLogModalBtn" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Log Activity</span>
+        </button>
+
+        <button id="openGoalsBtn" class="icon-btn" title="Edit Daily Goals" aria-label="Edit Daily Goals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="6"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg>
+        </button>
+
+        <button id="openSyncBtn" class="icon-btn" title="Storage & Firebase Sync" aria-label="Storage and Firebase Sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          </svg>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Dashboard Summary Header & Period Switcher -->
+    <section class="summary-banner">
+      <div>
+        <h1 class="page-title">Activity Dashboard</h1>
+        <p id="currentDateLabel" class="page-subtitle">Today&apos;s Summary</p>
+      </div>
+
+      <div class="view-toggle-group" role="tablist" aria-label="Progress timeframe">
+        <button id="viewDailyBtn" class="toggle-pill active" role="tab" aria-selected="true">Daily Progress</button>
+        <button id="viewWeeklyBtn" class="toggle-pill" role="tab" aria-selected="false">Weekly Summary</button>
+      </div>
+    </section>
+
+    <!-- KPI Progress Cards -->
+    <section class="kpi-grid">
+      <!-- Steps Card -->
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Steps</span>
+          <span class="kpi-icon-badge steps-badge">👟</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="statSteps" class="kpi-value">0</span>
+          <span id="statStepsGoal" class="kpi-target">/ 10,000</span>
+        </div>
+        <div class="progress-track">
+          <div id="stepsProgressBar" class="progress-fill steps-fill"></div>
+        </div>
+        <div class="kpi-footer">
+          <span id="stepsPercentLabel" class="kpi-percent">0% of goal</span>
+          <button id="quickStepBtn" class="quick-chip">+1,000 steps</button>
+        </div>
+      </article>
+
+      <!-- Calories Burned Card -->
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Calories Burned</span>
+          <span class="kpi-icon-badge cal-badge">🔥</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="statCalories" class="kpi-value">0</span>
+          <span id="statCaloriesGoal" class="kpi-target">/ 600 kcal</span>
+        </div>
+        <div class="progress-track">
+          <div id="caloriesProgressBar" class="progress-fill cal-fill"></div>
+        </div>
+        <div class="kpi-footer">
+          <span id="caloriesPercentLabel" class="kpi-percent">0% of goal</span>
+          <span id="workoutsCountLabel" class="kpi-sub-meta">0 workouts</span>
+        </div>
+      </article>
+
+      <!-- Active Minutes Card -->
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Workout Time</span>
+          <span class="kpi-icon-badge time-badge">⏱️</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="statMinutes" class="kpi-value">0</span>
+          <span id="statMinutesGoal" class="kpi-target">/ 45 min</span>
+        </div>
+        <div class="progress-track">
+          <div id="minutesProgressBar" class="progress-fill time-fill"></div>
+        </div>
+        <div class="kpi-footer">
+          <span id="minutesPercentLabel" class="kpi-percent">0% of goal</span>
+          <span id="avgDurationLabel" class="kpi-sub-meta">Avg 0 min</span>
+        </div>
+      </article>
+
+      <!-- Hydration Card -->
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Water Intake</span>
+          <span class="kpi-icon-badge water-badge">💧</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="statWater" class="kpi-value">0</span>
+          <span id="statWaterGoal" class="kpi-target">/ 2,500 ml</span>
+        </div>
+        <div class="progress-track">
+          <div id="waterProgressBar" class="progress-fill water-fill"></div>
+        </div>
+        <div class="kpi-footer">
+          <span id="waterPercentLabel" class="kpi-percent">0% of goal</span>
+          <button id="quickWaterBtn" class="quick-chip">+250 ml</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chart + Quick Manual Log Form Grid -->
+    <section class="analytics-layout">
+      <!-- Interactive Bar Chart Card -->
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">7-Day Progress Overview</h2>
+            <p class="panel-subtitle">Visualize your daily output across the past week</p>
+          </div>
+
+          <div class="metric-tabs">
+            <button class="metric-tab active" data-metric="calories">Calories</button>
+            <button class="metric-tab" data-metric="steps">Steps</button>
+            <button class="metric-tab" data-metric="minutes">Minutes</button>
+          </div>
+        </div>
+
+        <div class="chart-wrapper" id="weeklyChartContainer">
+          <!-- Interactive SVG bar chart injected by app.js -->
+        </div>
+
+        <div class="chart-summary-strip">
+          <div class="strip-item">
+            <span class="strip-label">Weekly Total</span>
+            <strong id="chartTotalValue">0 kcal</strong>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Daily Average</span>
+            <strong id="chartAvgValue">0 kcal</strong>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Best Day</span>
+            <strong id="chartBestDay">—</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Inline Quick Activity Logger -->
+      <article class="panel form-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Quick Log Workout</h2>
+            <p class="panel-subtitle">Record exercise, time, steps &amp; calories</p>
+          </div>
+        </div>
+
+        <form id="quickLogForm" class="quick-form">
+          <div class="form-field">
+            <label for="quickExercise">Exercise Type</label>
+            <select id="quickExercise" required>
+              <option value="Running">Running</option>
+              <option value="Walking">Walking</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Strength Training">Strength Training</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Swimming">Swimming</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="quickDuration">Duration (min)</label>
+              <input type="number" id="quickDuration" min="1" max="600" value="30" required>
+            </div>
+            <div class="form-field">
+              <label for="quickCalories">Calories (kcal)</label>
+              <input type="number" id="quickCalories" min="1" max="5000" value="280" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="quickSteps">Steps (optional)</label>
+              <input type="number" id="quickSteps" min="0" max="100000" value="3500">
+            </div>
+            <div class="form-field">
+              <label for="quickDate">Date</label>
+              <input type="date" id="quickDate" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Save Workout Log</span>
+          </button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Activity Breakdown & History -->
+    <section class="panel history-panel">
+      <div class="panel-header history-header">
+        <div>
+          <h2 class="panel-title">Logged Activities &amp; History</h2>
+          <p class="panel-subtitle">Manage your recorded workouts and step logs</p>
+        </div>
+
+        <div class="history-filters">
+          <select id="filterCategory" aria-label="Filter by exercise type">
+            <option value="ALL">All Types</option>
+            <option value="Running">Running</option>
+            <option value="Walking">Walking</option>
+            <option value="Cycling">Cycling</option>
+            <option value="Strength Training">Strength Training</option>
+            <option value="HIIT">HIIT</option>
+            <option value="Yoga">Yoga</option>
+            <option value="Swimming">Swimming</option>
+            <option value="Daily Steps">Daily Steps</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="date" id="filterDate" aria-label="Filter by date">
+          <button id="clearFiltersBtn" class="btn-subtle hidden">Clear</button>
+        </div>
+      </div>
+
+      <div id="activityList" class="activity-list">
+        <!-- Activity items rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Full Add / Edit Activity -->
+  <div id="activityModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="activityModalTitle">Log Fitness Activity</h3>
+        <button id="closeActivityModal" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="modalActivityForm" class="modal-form">
+        <input type="hidden" id="editActivityId" value="">
+
+        <div class="form-field">
+          <label for="modalExercise">Exercise Type</label>
+          <select id="modalExercise" required>
+            <option value="Running">Running</option>
+            <option value="Walking">Walking</option>
+            <option value="Cycling">Cycling</option>
+            <option value="Strength Training">Strength Training</option>
+            <option value="HIIT">HIIT</option>
+            <option value="Yoga">Yoga</option>
+            <option value="Swimming">Swimming</option>
+            <option value="Daily Steps">Daily Steps</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modalDuration">Workout Time (min)</label>
+            <input type="number" id="modalDuration" min="0" max="600" value="30" required>
+          </div>
+          <div class="form-field">
+            <label for="modalCalories">Calories Burned (kcal)</label>
+            <input type="number" id="modalCalories" min="0" max="5000" value="250" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="modalSteps">Steps</label>
+            <input type="number" id="modalSteps" min="0" max="150000" value="0">
+          </div>
+          <div class="form-field">
+            <label for="modalDate">Date</label>
+            <input type="date" id="modalDate" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="modalNotes">Notes (optional)</label>
+          <input type="text" id="modalNotes" placeholder="e.g. Morning 5K run at steady pace">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelActivityModal" class="btn-subtle">Cancel</button>
+          <button type="submit" class="btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Daily Goals Configuration -->
+  <div id="goalsModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Customize Daily Goals</h3>
+        <button id="closeGoalsModal" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="goalsForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="goalStepsInput">Daily Steps Goal</label>
+            <input type="number" id="goalStepsInput" min="1000" max="100000" required>
+          </div>
+          <div class="form-field">
+            <label for="goalCaloriesInput">Daily Burn Goal (kcal)</label>
+            <input type="number" id="goalCaloriesInput" min="100" max="5000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="goalMinutesInput">Active Minutes Goal</label>
+            <input type="number" id="goalMinutesInput" min="10" max="480" required>
+          </div>
+          <div class="form-field">
+            <label for="goalWaterInput">Water Intake Goal (ml)</label>
+            <input type="number" id="goalWaterInput" min="500" max="10000" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelGoalsModal" class="btn-subtle">Cancel</button>
+          <button type="submit" class="btn-primary">Save Goals</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Storage & Firebase Cloud Sync -->
+  <div id="syncModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Data Storage &amp; Cloud Sync</h3>
+        <button id="closeSyncModal" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-form">
+        <div class="sync-block">
+          <h4>Local Persistence &amp; Backup</h4>
+          <p class="sync-desc">All logs save automatically in browser Local Storage. Export or import JSON backups anytime.</p>
+          <div class="sync-actions-row">
+            <button type="button" id="exportJsonBtn" class="btn-subtle">Export JSON</button>
+            <label class="btn-subtle file-label">
+              <span>Import JSON</span>
+              <input type="file" id="importJsonInput" accept=".json" class="visually-hidden">
+            </label>
+            <button type="button" id="resetDemoBtn" class="btn-subtle">Load Sample Week</button>
+          </div>
+        </div>
+
+        <div class="sync-divider"></div>
+
+        <form id="firebaseForm" class="sync-block">
+          <h4>Optional Firebase Realtime Database Sync</h4>
+          <p class="sync-desc">Enter your Firebase Realtime Database URL to push/pull your records directly via REST.</p>
+          <div class="form-field">
+            <label for="firebaseUrlInput">Firebase Database URL</label>
+            <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+          </div>
+          <div class="sync-actions-row">
+            <button type="submit" class="btn-primary">Save &amp; Sync to Firebase</button>
+            <button type="button" id="pullFirebaseBtn" class="btn-subtle">Pull from Firebase</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <svg class="toast-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
